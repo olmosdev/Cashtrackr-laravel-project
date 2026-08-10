@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BudgetRequest;
 use App\Models\Budget;
+use App\Models\Expense;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
@@ -66,6 +67,20 @@ class BudgetController extends Controller
         // dd("from show");
         // $categories = collect(ExpenseCategory::cases());
         // dd($categories);
+
+        // $expenses = Expense::where("budget_id", $budget->id)->latest()->get();
+        // dd($expenses);
+
+        // $expenses = $budget->expenses()->latest()->get();
+        // $total = $expenses->sum("amount");
+        // dd($total);
+
+        // Better way
+        $budget->load([
+            "expenses" => fn ($query) => $query->latest()
+        ]);
+        // $total = $budget->expenses->sum("amount");
+        // dd($total);
 
         return Inertia::render("Budgets/Show", [
             "budget" => $budget,
