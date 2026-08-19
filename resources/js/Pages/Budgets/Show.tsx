@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { formatDate } from "@/utills";
 import ProgressBar from "@/components/ProgressBar";
 import ExpenseDropdown from "@/components/ExpenseDropdown";
+import DeleteExpenseModal from "@/components/DeleteExpenseModal";
 
 type Props = {
     budget: Budget;
@@ -171,6 +172,7 @@ export default function Show({ budget, categories, spent }: Props) {
             </section>
 
             <ExpenseModal />
+            <DeleteExpenseModal />
             <ToastContainer />
         </>
     );

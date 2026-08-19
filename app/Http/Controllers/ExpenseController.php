@@ -34,11 +34,15 @@ class ExpenseController extends Controller
 
         return redirect()
             ->route('budgets.show', $budget)
-            ->with('success', 'Expense updated successfully');
+            ->with('success', 'Gasto Actualizado Correctamente'); // Server session message
     }
 
-    public function destroy(Expense $expense)
+    public function destroy(Budget $budget, Expense $expense)
     {
-        //
+        $expense->delete();
+
+        return redirect()
+            ->route('budgets.show', $budget)
+            ->with('success', 'Gasto Eliminado Correctamente'); // Server session message
     }
 }
