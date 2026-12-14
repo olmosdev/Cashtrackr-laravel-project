@@ -30,8 +30,10 @@ export default function Show({ budget, categories, spent }: Props) {
     );
 
     // Writing to the Store during render (when the component loads)
-    useExpenseModalStore.getState().setBudget(budget);
-    useExpenseModalStore.getState().setCategories(categories);
+    useEffect(() => {
+        useExpenseModalStore.getState().setBudget(budget);
+        useExpenseModalStore.getState().setCategories(categories);
+    }, [budget, categories]);
 
     const remaining = +budget.amount - +spent;
     // const percentageUsed = Math.round((+spent / +budget.amount) * 100);
